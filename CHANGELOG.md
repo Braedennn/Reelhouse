@@ -2,6 +2,41 @@
 
 Notable Reelhouse releases and changes are documented here. Download packages and SHA-256 checksums are available from [GitHub Releases](https://github.com/Braedennn/Reelhouse/releases).
 
+## [1.2.0] — December 18, 2026
+
+This release is a complete visual refresh of **Android TV**, alongside source-discovery reliability fixes and an aligned **Windows Desktop** 1.2.0 package.
+
+### Added
+
+- New Android TV design system using deep burgundy-black surfaces, champagne gold, velvet red, cream type, and a film-reel emblem
+- New launcher icon and Android TV banner using the champagne film-reel mark
+- Redesigned featured hero with numbered slide tabs, larger poster cards, and focused-row motion
+- Centered poster plate on movie and series details pages, with equal frame spacing
+- Redesigned search, films, shows, library, settings, loading, and error screens for the 960×540 television viewport
+- Refreshed native Media3 player overlay with a central play/pause button, clearer title and quality readout, warmer timeline, and redesigned control focus states
+
+### Improved
+
+- Android TV opens new routes at the top of the screen without carrying a stale scroll position
+- Source discovery enforces hard provider and probe deadlines and uses a bounded 128 KiB native media read that disconnects after the sample
+- Auto ranking continues to prefer measured-fast servers with English audio; foreign-only streams remain excluded
+- Native playback continues to select English decoded audio and reject foreign-only tracks for source fallback
+- Search, browse, library, and settings layouts fit the television's 960×540 CSS viewport with four-poster shelves
+
+### Fixed
+
+- “Finding sources” can no longer remain indefinitely after the source-discovery deadline
+- Range-ignoring media hosts cannot cause Capacitor probing to download a full file
+- Details-page poster artwork is centered inside its frame rather than sitting offset from the holder
+- Titles without a healthy English source continue to fall through the ranked source pool instead of stalling
+
+### Distribution
+
+- Windows Desktop x64 installer
+- Non-debuggable Android TV APK for direct installation, signed with the same development certificate used for v1.0.0
+- Android package version 1.2.0 (versionCode 4)
+- The former Windows TV prototype is not included in this release
+
 ## [1.1.0] — November 26, 2026
 
 This release improves stream selection and Android TV playback reliability on **Windows Desktop** and **Android TV**.
@@ -61,5 +96,6 @@ The first public Reelhouse release for **Windows Desktop** and **Android TV**.
 - Android TV debug-signed APK for direct installation
 - The former Windows TV prototype is not included in this release
 
+[1.2.0]: https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Braedennn/Reelhouse/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Braedennn/Reelhouse/releases/tag/v1.0.0

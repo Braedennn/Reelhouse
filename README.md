@@ -12,7 +12,7 @@
   [![Android TV](https://img.shields.io/badge/ANDROID%20TV-APK-17191d)](https://github.com/Braedennn/Reelhouse/releases/latest)
   [![Downloads](https://img.shields.io/github/downloads/Braedennn/Reelhouse/total?color=d6a629&label=DOWNLOADS)](https://github.com/Braedennn/Reelhouse/releases)
 
-  **[Download Reelhouse](https://github.com/Braedennn/Reelhouse/releases/latest)** · **[What’s new](#whats-new-in-110)** · **[Installation](#installation)** · **[Controls](#controls)**
+  **[Download Reelhouse](https://github.com/Braedennn/Reelhouse/releases/latest)** · **[What’s new](#whats-new-in-120)** · **[Installation](#installation)** · **[Controls](#controls)**
 
   <img src=".github/assets/reelhouse-desktop.png" alt="Reelhouse for Windows showing a cinematic series details page" />
 </div>
@@ -46,12 +46,12 @@ Reelhouse brings catalog discovery, playback, and personal watch history into on
 
 ## Download
 
-Get the latest builds from **[Reelhouse 1.1.0](https://github.com/Braedennn/Reelhouse/releases/tag/v1.1.0)**.
+Get the latest builds from **[Reelhouse 1.2.0](https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.0)**.
 
 | Platform | Download | Package | Notes |
 | --- | --- | --- | --- |
-| **Windows Desktop** | **[Download for Windows x64](https://github.com/Braedennn/Reelhouse/releases/download/v1.1.0/Reelhouse.Setup.exe)** | `Reelhouse.Setup.exe` | Desktop installer |
-| **Android TV** | **[Download for Android TV](https://github.com/Braedennn/Reelhouse/releases/download/v1.1.0/reelhouse-tv.apk)** | `reelhouse-tv.apk` | Non-debuggable, development-signed APK |
+| **Windows Desktop** | **[Download for Windows x64](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.0/Reelhouse.Setup.exe)** | `Reelhouse.Setup.exe` | Desktop installer |
+| **Android TV** | **[Download for Android TV](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.0/reelhouse-tv.apk)** | `reelhouse-tv.apk` | Non-debuggable, development-signed APK |
 
 > **Windows TV:** The former Windows TV prototype is not distributed or supported. The TV release is for **Android TV**.
 
@@ -82,10 +82,10 @@ The APK is built in release mode with Android debugging disabled and signed with
 
 ## Android TV
 
-A full-screen, 10-foot interface with clear focus states, four-poster browsing rows, and native playback controls.
+A full-screen, 10-foot interface with warm cinema styling, clear focus states, four-poster browsing rows, and native Media3 playback controls.
 
 <div align="center">
-  <img src=".github/assets/reelhouse-android-tv.png" alt="Reelhouse on Android TV with Continue Watching and a four-poster layout" />
+  <img src=".github/assets/reelhouse-android-tv.png" alt="Reelhouse on Android TV with a featured film, film-reel emblem, and Continue Watching row" />
 </div>
 
 ## Controls
@@ -115,13 +115,14 @@ A full-screen, 10-foot interface with clear focus states, four-poster browsing r
 | Go back | Back |
 | Playback options | Open the on-screen playback settings control |
 
-## What’s new in 1.1.0
+## What’s new in 1.2.0
 
-- More reliable Auto source selection with adaptive HLS and efficient fallbacks
-- StreamPlay’s Vidlink source added natively with quality variants and captions
-- Larger Android TV playback buffer and automatic English audio preference
-- Exact 10-second D-pad seeking on the video surface and focused progress bar
-- PlavioHD, StreamPlay · Vidlink, and Internet Archive support on Windows
+- Complete Android TV visual overhaul with deep burgundy-black rooms, champagne gold, cream type, and a new film-reel emblem
+- New featured hero, larger poster cards, centered title-page poster plate, and redesigned search, films, shows, library, and settings screens
+- Redesigned native Media3 player overlay with a central play/pause control, clearer title and quality treatment, and warmer focus states
+- Hard provider and probe deadlines plus a bounded 128 KiB native media probe so Auto cannot remain on “Finding sources” or download a full file while ranking
+- Auto continues to measure source speed and select English audio, with foreign-only sources rejected
+- Updated launcher icon and Android TV banner, plus aligned Windows Desktop 1.2.0 package
 
 See the complete **[changelog](CHANGELOG.md)**.
 
