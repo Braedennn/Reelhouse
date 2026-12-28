@@ -2,6 +2,15 @@
 
 Notable Reelhouse releases and changes are documented here. Download packages and SHA-256 checksums are available from [GitHub Releases](https://github.com/Braedennn/Reelhouse/releases).
 
+## [1.2.1] — Windows Desktop
+
+- **Faster playback startup.** Reelhouse checks streams as each provider responds, so a stalled provider can no longer consume the entire search timeout before playback checks begin.
+- **A cleaner watch page.** The wider player, title, and playback controls line up. The server selector shows the current stream and expands to reveal alternatives.
+- **English audio by default.** Reelhouse checks the available audio tracks and prefers the main English mix. English captions appear first when available. Unlabeled streams may still play in another language.
+- **Fullscreen works again.** Use the fullscreen button or press **F**. Press **Esc** to return to the window. The permission applies only to the desktop app’s own main frame.
+
+The application source and build instructions are now available in this repository.
+
 ## [1.2.0] — December 18, 2026
 
 This release is a complete visual refresh of **Android TV**, alongside source-discovery reliability fixes and an aligned **Windows Desktop** 1.2.0 package.
@@ -96,6 +105,7 @@ The first public Reelhouse release for **Windows Desktop** and **Android TV**.
 - Android TV debug-signed APK for direct installation
 - The former Windows TV prototype is not included in this release
 
+[1.2.1]: https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Braedennn/Reelhouse/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Braedennn/Reelhouse/releases/tag/v1.0.0

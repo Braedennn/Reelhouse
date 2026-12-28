@@ -1,0 +1,132 @@
+apply plugin: 'com.android.application'
+
+def packageJson = new groovy.json.JsonSlurper().parse(new File(rootProject.projectDir.parentFile, 'package.json'))
+def reelhouseVersionName = packageJson.version?.toString()?.trim()
+if (!reelhouseVersionName) {
+    throw new GradleException('package.json must contain a non-empty version')
+}
+def versionCodeOverride = System.getenv('REELHOUSE_ANDROID_VERSION_CODE')?.trim()
+def versionCodeText = versionCodeOverride ?: '1'
+if (!(versionCodeText ==~ /[1-9][0-9]*/)) {
+    throw new GradleException('REELHOUSE_ANDROID_VERSION_CODE must be a positive integer')
+}
+long parsedVersionCode
+try {
+    parsedVersionCode = Long.parseLong(versionCodeText)
+} catch (NumberFormatException ignored) {
+    throw new GradleException('REELHOUSE_ANDROID_VERSION_CODE must be a positive integer no greater than 2100000000')
+}
+if (parsedVersionCode > 2100000000L) {
+    throw new GradleException('REELHOUSE_ANDROID_VERSION_CODE must be no greater than 2100000000')
+}
+def reelhouseVersionCode = (int) parsedVersionCode
+logger.lifecycle("Reelhouse Android versionName=${reelhouseVersionName}, versionCode=${reelhouseVersionCode} (${versionCodeOverride ? 'override' : 'default'}). Set REELHOUSE_ANDROID_VERSION_CODE greater than every previously published code.")
+
+def reelhouseKeystorePath = System.getenv('REELHOUSE_ANDROID_KEYSTORE')
+def reelhouseKeyAlias = System.getenv('REELHOUSE_ANDROID_KEY_ALIAS')
+def reelhouseStorePassword = System.getenv('REELHOUSE_ANDROID_KEYSTORE_PASSWORD')
+def reelhouseKeyPassword = System.getenv('REELHOUSE_ANDROID_KEY_PASSWORD')
+def reelhouseSigningValues = [reelhouseKeystorePath, reelhouseKeyAlias, reelhouseStorePassword, reelhouseKeyPassword]
+def reelhouseUploadSigned = reelhouseSigningValues.every { it }
+def reelhouseSigningPartial = reelhouseSigningValues.any { it } && !reelhouseUploadSigned
+def reelhouseKeystoreFile = null
+if (reelhouseUploadSigned) {
+    reelhouseKeystoreFile = new File(reelhouseKeystorePath)
+    if (!reelhouseKeystoreFile.isAbsolute()) {
+        reelhouseKeystoreFile = new File(rootProject.projectDir.parentFile, reelhouseKeystorePath)
+    }
+}
+
+android {
+    namespace = "com.reelhouse.tv"
+    compileSdk = rootProject.ext.compileSdkVersion
+
+    // The build machine runs a JDK 17, and AGP 8.13 defaults its source
+    // level to 21 — which this toolchain refuses. Pin the app's sources to
+    // what the installed JDK compiles.
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    defaultConfig {
+        applicationId "com.reelhouse.tv"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode reelhouseVersionCode
+        versionName reelhouseVersionName
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        upload {
+            if (reelhouseUploadSigned) {
+                storeFile reelhouseKeystoreFile
+                keyAlias reelhouseKeyAlias
+                storePassword reelhouseStorePassword
+                keyPassword reelhouseKeyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (reelhouseUploadSigned) {
+                signingConfig signingConfigs.upload
+            }
+        }
+    }
+}
+
+gradle.taskGraph.whenReady { graph ->
+    def releaseRequested = graph.allTasks.any { task ->
+        task.path.startsWith(':app:') && task.name in ['assembleRelease', 'bundleRelease']
+    }
+    if (releaseRequested) {
+        if (reelhouseSigningPartial) {
+            throw new GradleException('Incomplete Android upload signing configuration. Set REELHOUSE_ANDROID_KEYSTORE, REELHOUSE_ANDROID_KEY_ALIAS, REELHOUSE_ANDROID_KEYSTORE_PASSWORD and REELHOUSE_ANDROID_KEY_PASSWORD.')
+        }
+        if (System.getenv('REELHOUSE_REQUIRE_SIGNATURE') == '1' && !reelhouseUploadSigned) {
+            throw new GradleException('REELHOUSE_REQUIRE_SIGNATURE=1 forbids an unsigned release build')
+        }
+        if (reelhouseUploadSigned && !reelhouseKeystoreFile.isFile()) {
+            throw new GradleException('REELHOUSE_ANDROID_KEYSTORE does not point to an existing file')
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    implementation "androidx.media3:media3-exoplayer:1.8.0"
+    implementation "androidx.media3:media3-exoplayer-hls:1.8.0"
+    implementation "androidx.media3:media3-ui:1.8.0"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

@@ -1,0 +1,40 @@
+node_modules/
+.next/
+.next-standalone/
+release/
+dist/
+out/
+
+.env
+.env.local
+.env.*.local
+
+# The user's own sources — these are personal, not part of the repo.
+providers.json
+/providers/
+
+# Runtime artifacts
+*.log
+.app-err.log
+.app-out.log
+.probe*
+.smoke*
+.shots/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Legacy tree from an earlier iteration, kept for reference only
+_legacy/
+
+.env.*
+!.env.example
+.gradle-home/
+.stage-*/
+scripts/installer*.iss
+*.keystore
+*.jks
+*.pfx
+*.pem
+*.key
+android/local.properties
+google-services.json

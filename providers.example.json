@@ -1,0 +1,46 @@
+{
+  "providers": [
+    {
+      "id": "my-hls",
+      "label": "My HLS sources",
+      "type": "static",
+      "priority": 50,
+      "kinds": ["movie", "tv"],
+      "referer": "https://example.com/",
+      "movies": {
+        "inception": [
+          {
+            "url": "https://cdn.example.com/inception/master.m3u8",
+            "quality": "1080p",
+            "subtitles": [
+              { "url": "https://cdn.example.com/inception/en.vtt", "language": "en", "label": "English" }
+            ]
+          }
+        ]
+      },
+      "series": {
+        "breaking bad": {
+          "1": {
+            "1": [ { "url": "https://cdn.example.com/bb/s01e01.m3u8", "quality": "1080p" } ],
+            "2": [ { "url": "https://cdn.example.com/bb/s01e02.m3u8", "quality": "1080p" } ]
+          }
+        }
+      }
+    },
+    {
+      "id": "site-web",
+      "label": "Generic site scraper",
+      "type": "web",
+      "priority": 20,
+      "kinds": ["movie", "tv"],
+      "baseUrl": "https://example.org",
+      "referer": "https://example.org/",
+      "searchUrl": "/search?q={query}",
+      "searchPattern": "href=\\\"(/watch/[^\\\"'#?]+)\\\"",
+      "episodePattern": "s(\\d+)e(\\d+)",
+      "mediaPattern": "https?://[^\\\"'\\\\<>\\s]+?\\.(?:m3u8|mp4)(?:\\?[^\\\"'\\\\<>\\s]*)?",
+      "subtitlePattern": "https?://[^\\\"'\\\\<>\\s]+?\\.(?:vtt|srt)",
+      "qualityPattern": "(\\d{3,4})p"
+    }
+  ]
+}

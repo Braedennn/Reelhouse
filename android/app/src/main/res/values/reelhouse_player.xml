@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="reelhouse_gold">#D7B77A</color>
+    <color name="reelhouse_gold_light">#E8CF9F</color>
+    <color name="reelhouse_ink">#F5EFE4</color>
+    <color name="reelhouse_muted">#A99C91</color>
+    <color name="reelhouse_void">#0C090B</color>
+    <color name="reelhouse_buffered">#70A99C91</color>
+    <color name="reelhouse_unplayed">#40F5EFE4</color>
+    <color name="reelhouse_signal">#C94B55</color>
+
+    <!-- Media3 measures its popup from the anchor's bottom edge. Clear the
+         46dp settings button plus a 16dp gap on the TV control rail. -->
+    <dimen name="exo_settings_offset">62dp</dimen>
+
+    <string name="reelhouse_now_playing">REELHOUSE  /  NOW PLAYING</string>
+    <string name="reelhouse_paused">REELHOUSE  /  PAUSED</string>
+    <string name="reelhouse_back">Back to title</string>
+    <string name="reelhouse_settings">Playback settings</string>
+    <string name="reelhouse_rewind">Rewind 10 seconds</string>
+    <string name="reelhouse_forward">Forward 10 seconds</string>
+    <string name="reelhouse_play_pause">Play or pause</string>
+    <string name="reelhouse_time_separator">/</string>
+</resources>

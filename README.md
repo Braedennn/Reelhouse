@@ -9,10 +9,10 @@
 
   [![Latest release](https://img.shields.io/github/v/release/Braedennn/Reelhouse?display_name=tag&sort=semver&color=d6a629&label=RELEASE)](https://github.com/Braedennn/Reelhouse/releases/latest)
   [![Windows](https://img.shields.io/badge/WINDOWS-X64-17191d)](https://github.com/Braedennn/Reelhouse/releases/latest)
-  [![Android TV](https://img.shields.io/badge/ANDROID%20TV-APK-17191d)](https://github.com/Braedennn/Reelhouse/releases/latest)
+  [![Android TV](https://img.shields.io/badge/ANDROID%20TV-APK-17191d)](https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.0)
   [![Downloads](https://img.shields.io/github/downloads/Braedennn/Reelhouse/total?color=d6a629&label=DOWNLOADS)](https://github.com/Braedennn/Reelhouse/releases)
 
-  **[Download Reelhouse](https://github.com/Braedennn/Reelhouse/releases/latest)** · **[What’s new](#whats-new-in-120)** · **[Installation](#installation)** · **[Controls](#controls)**
+  **[Download Reelhouse](https://github.com/Braedennn/Reelhouse/releases/latest)** · **[What’s new](#whats-new-in-121)** · **[Installation](#installation)** · **[Controls](#controls)**
 
   <img src=".github/assets/reelhouse-desktop.png" alt="Reelhouse for Windows showing a cinematic series details page" />
 </div>
@@ -46,11 +46,11 @@ Reelhouse brings catalog discovery, playback, and personal watch history into on
 
 ## Download
 
-Get the latest builds from **[Reelhouse 1.2.0](https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.0)**.
+The current versions are **Windows Desktop 1.2.1** and **Android TV 1.2.0**.
 
 | Platform | Download | Package | Notes |
 | --- | --- | --- | --- |
-| **Windows Desktop** | **[Download for Windows x64](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.0/Reelhouse.Setup.exe)** | `Reelhouse.Setup.exe` | Desktop installer |
+| **Windows Desktop** | **[Download for Windows x64](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.1/Reelhouse.Setup.exe)** | `Reelhouse.Setup.exe` | Desktop installer |
 | **Android TV** | **[Download for Android TV](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.0/reelhouse-tv.apk)** | `reelhouse-tv.apk` | Non-debuggable, development-signed APK |
 
 > **Windows TV:** The former Windows TV prototype is not distributed or supported. The TV release is for **Android TV**.
@@ -115,16 +115,30 @@ A full-screen, 10-foot interface with warm cinema styling, clear focus states, f
 | Go back | Back |
 | Playback options | Open the on-screen playback settings control |
 
-## What’s new in 1.2.0
+## What’s new in 1.2.1
 
-- Complete Android TV visual overhaul with deep burgundy-black rooms, champagne gold, cream type, and a new film-reel emblem
-- New featured hero, larger poster cards, centered title-page poster plate, and redesigned search, films, shows, library, and settings screens
-- Redesigned native Media3 player overlay with a central play/pause control, clearer title and quality treatment, and warmer focus states
-- Hard provider and probe deadlines plus a bounded 128 KiB native media probe so Auto cannot remain on “Finding sources” or download a full file while ranking
-- Auto continues to measure source speed and select English audio, with foreign-only sources rejected
-- Updated launcher icon and Android TV banner, plus aligned Windows Desktop 1.2.0 package
+- **Faster playback startup.** Reelhouse checks streams as each provider responds, so a stalled provider can no longer consume the entire search timeout before playback checks begin.
+- **A cleaner watch page.** The wider player, title, and playback controls line up. The server selector shows the current stream and expands to reveal alternatives.
+- **English audio by default.** Reelhouse checks the available audio tracks and prefers the main English mix. English captions appear first when available. Unlabeled streams may still play in another language.
+- **Fullscreen works again.** Use the fullscreen button or press **F**. Press **Esc** to return to the window. The permission applies only to the desktop app’s own main frame.
 
 See the complete **[changelog](CHANGELOG.md)**.
+
+## Build from source
+
+Use Node.js 22.23 or later and npm. From the repository root, run these commands in PowerShell.
+
+```powershell
+npm ci
+npm test
+npm run typecheck
+npm run dev
+```
+
+Open the local URL printed by Next.js. No API key is needed for the default catalog. For optional local provider settings, see [.env.example](.env.example) and [providers.example.json](providers.example.json).
+
+- **Windows x64** — Run `npm run build:exe` to create the desktop app in `release/Reelhouse-win32-x64`. With Inno Setup 6 and PowerShell 7 installed, `npm run release` builds and verifies the installer.
+- **Android TV** — With the Android SDK and JDK 21 installed on Windows, run `npm run apk` to build a debug APK. Keep SDK paths and signing credentials local.
 
 ## Privacy and local data
 
@@ -151,6 +165,5 @@ Please do not attach credentials, provider configuration secrets, signed media U
 <div align="center">
   <strong>Reelhouse</strong><br />
   Windows Desktop · Android TV<br /><br />
-  This repository is the official download and documentation hub for Reelhouse.<br />
-  Application source code is not published here.
+  Official source, documentation, and downloads for Reelhouse.
 </div>

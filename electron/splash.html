@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reelhouse</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        display: grid;
+        place-items: center;
+        background: #08080c;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        overflow: hidden;
+      }
+      .mark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+      .word {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        color: #ececf2;
+      }
+      .word span { color: #f2b441; }
+      .rule {
+        height: 1px;
+        width: 0;
+        background: linear-gradient(90deg, #f2b441, rgba(242, 180, 65, 0));
+        animation: grow 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #f2b441;
+        animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      @keyframes grow {
+        0% { width: 0; }
+        55% { width: 132px; }
+        100% { width: 0; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.78); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark">
+      <div class="word">REEL<span>HOUSE</span></div>
+      <div class="rule"></div>
+      <div class="dot"></div>
+    </div>
+  </body>
+</html>

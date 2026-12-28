@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-edge;
+  }
+
+  html {
+    @apply scroll-smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-void text-ink-100 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* No focus ring: a click followed by a keypress used to draw a box around
+     whatever was last clicked, which read as a rendering glitch. Movement
+     and state are already legible from hover and active styling. */
+  :focus-visible {
+    outline: none;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    @apply bg-reel text-void;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050506;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-md bg-void-700;
+    border: 2px solid #050506;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-edge-hi;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply border border-edge bg-void-850;
+  }
+
+  .surface-strong {
+    @apply border border-edge bg-void-800;
+  }
+
+  .surface-hover {
+    @apply transition-all duration-300 ease-out-expo hover:border-edge-hi hover:bg-void-700;
+  }
+
+  .lift {
+    @apply transition-all duration-300 ease-out-expo hover:-translate-y-1.5;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-drag {
+    -webkit-app-region: drag;
+  }
+
+  .app-drag a,
+  .app-drag button,
+  .app-drag input,
+  .app-drag kbd {
+    -webkit-app-region: no-drag;
+  }
+
+  .lazy-paint {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-void-850;
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-y-0 -left-1/3 w-1/3 animate-shimmer bg-void-700;
+  }
+
+  /* A scrim over artwork. A gradient, not a translucent panel - the
+     contrast here comes from the fade, never from a blur. */
+  .scrim-b {
+    background: linear-gradient(to top, rgba(5, 5, 6, 0.96) 0%, rgba(5, 5, 6, 0.72) 38%, transparent 100%);
+  }
+
+  .scrim-t {
+    background: linear-gradient(to bottom, rgba(5, 5, 6, 0.92) 0%, transparent 100%);
+  }
+
+  .scrim-l {
+    background: linear-gradient(to right, rgba(5, 5, 6, 0.95) 0%, rgba(5, 5, 6, 0.6) 46%, transparent 100%);
+  }
+
+  .scrim-radial {
+    background: radial-gradient(ellipse at center, rgba(5, 5, 6, 0.92) 0%, rgba(5, 5, 6, 0.55) 45%, transparent 78%);
+  }
+
+  .text-gradient {
+    @apply text-white;
+  }
+
+  .reel-text {
+    @apply bg-reel-sheen bg-clip-text text-transparent;
+  }
+
+  /* The reel accent, used for the play button and the active states. */
+  .reel-ring {
+    box-shadow: 0 0 0 1px rgba(245, 181, 68, 0.35), 0 12px 40px -14px rgba(245, 181, 68, 0.55);
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 88%, transparent 100%);
+  }
+
+  /* Every TV-focusable keeps this much air around it when it is scrolled
+     into view, so a focused card is never flush against a screen edge. */
+  [data-tv-focus] {
+    scroll-margin-block: 96px;
+    scroll-margin-inline: 24px;
+  }
+
+  /* A one-pass light sweep, hovered onto a surface. The element itself is
+     the blade: it sits outside the box, and a group-hover slides it across. */
+  .sheen-blade {
+    @apply pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -translate-x-full skew-x-[-14deg] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-transform duration-[900ms] ease-out-expo;
+  }
+
+  /* The press: every clickable surface scales a hair down on :active, which
+     is what makes a UI feel mechanical rather than painted on. */
+  .press {
+    @apply active:scale-[0.97] active:duration-100;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:shadow-lift;
+  }
+}
+
+/* Reelhouse TV's stage. The television surface is its own room: deep ink
+   blue, architectural grid lines, a lime projection beam and paper-white
+   editorial type. None of it leaks into the desktop screens. */
+.tv-page {
+  color: #f5efe4;
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  background-color: #0c090b;
+  background-image:
+    radial-gradient(860px 500px at 94% -10%, rgba(201, 75, 85, 0.16), transparent 70%),
+    radial-gradient(760px 560px at -8% 98%, rgba(215, 183, 122, 0.1), transparent 72%),
+    linear-gradient(180deg, #0c090b 0%, #100b0e 52%, #0c090b 100%);
+}
+
+/* Kept as a utility name used by the page backgrounds: now a soft pair of
+   warm projection-room washes instead of a hard technical grid. */
+.tv-grid {
+  background-image:
+    radial-gradient(620px 360px at 86% 4%, rgba(201, 75, 85, 0.12), transparent 70%),
+    radial-gradient(560px 420px at 4% 96%, rgba(215, 183, 122, 0.08), transparent 74%);
+  mask-image: none;
+}
+
+.tv-hairline {
+  background: linear-gradient(to right, rgba(215, 183, 122, 0.3), rgba(245, 239, 228, 0.07) 55%, transparent);
+}
+
+/* The perforation strips were part of the earlier press-sheet look. Keep the
+   hooks harmless for the few places that still reference them. */
+.tv-perf-y,
+.tv-perf-x {
+  display: none;
+}
+
+.tv-editorial {
+  font-family: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+}
+
+.tv-kicker {
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tv-title-shadow {
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.72), 0 1px 2px rgba(0, 0, 0, 0.88);
+}
+
+.tv-ambient {
+  animation: tv-breathe 11s ease-in-out infinite alternate;
+}
+
+.tv-scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(215, 183, 122, 0.06) 44%,
+    rgba(215, 183, 122, 0.55) 50%,
+    rgba(215, 183, 122, 0.06) 56%,
+    transparent 100%
+  );
+  animation: tv-scan 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.tv-loader-bar {
+  transform-origin: left center;
+  animation: tv-loader 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes tv-breathe {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-1.2%, -1%, 0); }
+}
+
+@keyframes tv-scan {
+  0% { transform: translateY(-110%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+
+@keyframes tv-loader {
+  0% { transform: scaleX(0.05) translateX(0); }
+  55% { transform: scaleX(0.78) translateX(10%); }
+  100% { transform: scaleX(0.08) translateX(1190%); }
+}
+
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+/* The native caption track is hidden: the player draws its own subtitles
+   so they match the app's typography and can be themed. */
+video::-webkit-text-track-container {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
