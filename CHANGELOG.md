@@ -2,7 +2,12 @@
 
 Notable Reelhouse releases and changes are documented here. Download packages and SHA-256 checksums are available from [GitHub Releases](https://github.com/Braedennn/Reelhouse/releases).
 
-## [1.2.1] — Windows Desktop
+## [1.2.1]
+
+- Added a separate Android phone APK with touch navigation, search, saved titles, episode selection, and native playback.
+- Rebuilt Android TV with version code 5 and the existing development certificate.
+
+### Windows Desktop
 
 - **Faster playback startup.** Reelhouse checks streams as each provider responds, so a stalled provider can no longer consume the entire search timeout before playback checks begin.
 - **A cleaner watch page.** The wider player, title, and playback controls line up. The server selector shows the current stream and expands to reveal alternatives.

@@ -37,7 +37,14 @@ if (reelhouseUploadSigned) {
     }
 }
 
+def phoneBuild = System.getenv('REELHOUSE_PHONE') == '1'
 android {
+    if (phoneBuild) {
+        sourceSets {
+            debug.manifest.srcFile 'src/phone/AndroidManifest.xml'
+            release.manifest.srcFile 'src/phone/AndroidManifest.xml'
+        }
+    }
     namespace = "com.reelhouse.tv"
     compileSdk = rootProject.ext.compileSdkVersion
 
@@ -49,7 +56,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     defaultConfig {
-        applicationId "com.reelhouse.tv"
+        applicationId (phoneBuild ? 'com.reelhouse.phone' : 'com.reelhouse.tv')
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode reelhouseVersionCode

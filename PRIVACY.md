@@ -3,7 +3,7 @@
 **Publisher:** TotallyNoire  
 **Last updated:** November 26, 2026
 
-This policy applies to **Reelhouse for Windows Desktop** and **Reelhouse for Android TV**. Third-party services contacted by the applications have their own policies and practices.
+This policy applies to **Reelhouse for Windows Desktop** and **Reelhouse for Android TV and Android phones**. Third-party services contacted by the applications have their own policies and practices.
 
 ## Summary
 
@@ -41,7 +41,7 @@ The current applications do not send TotallyNoire a copy of these records merely
 
 Windows Desktop can read user-supplied static or web-provider JSON files. A web provider can receive title variants, release year, season and episode details, and any headers configured for it. Static-provider media and subtitle hosts are contacted during health checks or playback.
 
-A configured header can contain a cookie, token, or other credential if the person creating the provider file puts one there. That value is sent to the applicable upstream host with the request. Custom provider files and their credentials are not needed by the Android TV build.
+A configured header can contain a cookie, token, or other credential if the person creating the provider file puts one there. That value is sent to the applicable upstream host with the request. Custom provider files and their credentials are not needed by either Android build.
 
 ## Information sent to third-party services
 
@@ -49,7 +49,7 @@ A configured header can contain a cookie, token, or other credential if the pers
 | --- | --- | --- |
 | Cinemeta at `v3-cinemeta.strem.io` | All | Catalog requests; search text embedded in catalog URLs; and IMDb title IDs in metadata requests. This supplies catalog, title, cast, and episode metadata. |
 | Metahub at `images.metahub.space` and `episodes.metahub.space` | All | Artwork requests whose paths can contain title IDs and episode identifiers. This loads posters, backdrops, logos, and episode stills. |
-| Internet Archive at `archive.org` | Windows Desktop | Catalog/search parameters, item identifiers, artwork requests, metadata requests, and media-file requests. The Android TV build does not include the Archive shelves/provider. |
+| Internet Archive at `archive.org` | Windows Desktop | Catalog/search parameters, item identifiers, artwork requests, metadata requests, and media-file requests. Neither Android build includes the Archive shelves/provider. |
 | PlavioHD at `hd.plavio.site` and `subs.plavio.site` | All | IMDb title ID, media kind, and, for shows, season and episode numbers used to discover streams and subtitles. |
 | StreamPlay · Vidlink at `enc-dec.app` and `vidlink.pro` | All | A Cinemeta-derived TMDB title ID and, for shows, season and episode numbers used to resolve media and captions. No Reelhouse account credentials are sent. |
 | Dynamically selected CDN, subtitle, and stream hosts | All | URLs, source-specific headers and tokens returned during source discovery; referrer values; playlist, encryption-key, subtitle, byte-range, segment, and media requests. Hosts can change as provider results change. The dormant vidsrc modules are not contacted. |
@@ -66,12 +66,12 @@ Selecting or resolving a source can cause Reelhouse to request playlists, varian
 
 Reelhouse for Windows starts its application server on `127.0.0.1`, using a preferred local port or an available fallback. It is bound to the loopback interface, not offered as a publisher-operated cloud service. When the app retrieves metadata or proxies a stream, the local server makes the upstream internet request from the user's computer. The contacted service can therefore see the user's network address; the loopback address does not hide it.
 
-Android TV has no embedded Next.js server. Its catalog/source clients use Capacitor native HTTP, and its Media3 player contacts applicable media hosts directly from the device.
+Neither Android build uses an embedded Next.js server. The Android catalog/source clients use Capacitor native HTTP, and the Media3 player contacts applicable media hosts directly from the device.
 
 ## Local storage, logs, and caches
 
 - **Windows:** application records are stored as JSON under Electron's application-data location in `Reelhouse/storage`. Filenames are hashes of storage keys; hashing a filename is not encryption of its contents.
-- **Android TV:** library and preference records use the app WebView's local storage within the application environment. Cloud-backup rules exclude WebView local storage and shared preferences; device-to-device transfer rules include those records. Platform backup and transfer behavior can vary by Android version and device.
+- **Android TV and Android Phone:** library and preference records use the app WebView's local storage within the application environment. Cloud-backup rules exclude WebView local storage and shared preferences; device-to-device transfer rules include those records. Platform backup and transfer behavior can vary by Android version and device.
 - **Runtime caches:** catalog, source, and token caches are primarily in memory and expire or disappear when the process ends. They are not a publisher cloud history.
 - **Android playback files:** the native player writes localized playlists under `cacheDir/native-player/<UUID>`. It attempts recursive deletion when the player is destroyed, but a crash, forced stop, power loss, or cleanup failure can leave temporary data until Android clears the cache or app storage.
 - **Diagnostics:** Android Media3 writes limited playback diagnostics, such as video dimensions, seek timestamps, and dropped-frame counts, to logcat. Capacitor logging is disabled in the reviewed configuration. Optional Windows boot diagnostics are local and are written only when their debug setting is enabled.
@@ -89,6 +89,7 @@ Local records generally remain until overwritten, removed through an available c
 Additional manual removal options:
 
 - **Windows:** close Reelhouse, back up anything needed, and remove the Reelhouse records from the `Reelhouse/storage` application-data directory. Use the operating system's application-data tools or a file manager; do not assume that uninstalling alone removes this separate data.
+- **Android Phone** — Clear Reelhouse storage in Android app settings to remove the phone library and playback history.
 - **Android TV:** use the in-app control above or Android's app settings to clear Reelhouse TV's storage and, if desired, its cache. Clearing storage removes the app's local WebView records on that device. Cloud-backup rules exclude those records, while device-to-device transfer rules include them; a transferred copy is separate from the copy cleared on the current device.
 - **Either platform:** uninstall behavior, transferred or otherwise restored copies, filesystem recovery, and crash remnants vary. Uninstalling is not represented here as guaranteed secure erasure.
 

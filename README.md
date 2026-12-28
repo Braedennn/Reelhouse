@@ -5,11 +5,12 @@
 
   <p><strong>A cinematic home for films and television.</strong></p>
 
-  <p>Discover something worth watching, keep your personal library close, and pick up exactly where you left off—on Windows and Android TV.</p>
+  <p>Discover something worth watching, keep your personal library close, and pick up exactly where you left off—on Windows, Android TV, and Android phones.</p>
 
   [![Latest release](https://img.shields.io/github/v/release/Braedennn/Reelhouse?display_name=tag&sort=semver&color=d6a629&label=RELEASE)](https://github.com/Braedennn/Reelhouse/releases/latest)
   [![Windows](https://img.shields.io/badge/WINDOWS-X64-17191d)](https://github.com/Braedennn/Reelhouse/releases/latest)
-  [![Android TV](https://img.shields.io/badge/ANDROID%20TV-APK-17191d)](https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.0)
+  [![Android Phone](https://img.shields.io/badge/ANDROID%20PHONE-APK-17191d)](https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.1)
+  [![Android TV](https://img.shields.io/badge/ANDROID%20TV-APK-17191d)](https://github.com/Braedennn/Reelhouse/releases/tag/v1.2.1)
   [![Downloads](https://img.shields.io/github/downloads/Braedennn/Reelhouse/total?color=d6a629&label=DOWNLOADS)](https://github.com/Braedennn/Reelhouse/releases)
 
   **[Download Reelhouse](https://github.com/Braedennn/Reelhouse/releases/latest)** · **[What’s new](#whats-new-in-121)** · **[Installation](#installation)** · **[Controls](#controls)**
@@ -46,12 +47,13 @@ Reelhouse brings catalog discovery, playback, and personal watch history into on
 
 ## Download
 
-The current versions are **Windows Desktop 1.2.1** and **Android TV 1.2.0**.
+Version **1.2.1** is available for Windows Desktop, Android TV, and Android phones.
 
 | Platform | Download | Package | Notes |
 | --- | --- | --- | --- |
 | **Windows Desktop** | **[Download for Windows x64](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.1/Reelhouse.Setup.exe)** | `Reelhouse.Setup.exe` | Desktop installer |
-| **Android TV** | **[Download for Android TV](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.0/reelhouse-tv.apk)** | `reelhouse-tv.apk` | Non-debuggable, development-signed APK |
+| **Android Phone** | **[Download for Android phones](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.1/reelhouse-phone.apk)** | `reelhouse-phone.apk` | Touch interface, development-signed APK |
+| **Android TV** | **[Download for Android TV](https://github.com/Braedennn/Reelhouse/releases/download/v1.2.1/reelhouse-tv.apk)** | `reelhouse-tv.apk` | Non-debuggable, development-signed APK |
 
 > **Windows TV:** The former Windows TV prototype is not distributed or supported. The TV release is for **Android TV**.
 
@@ -64,6 +66,10 @@ The current versions are **Windows Desktop 1.2.1** and **Android TV 1.2.0**.
 3. Launch **Reelhouse** from the Start menu or the installed shortcut.
 
 An internet connection is required for catalog metadata, artwork, source discovery, and playback. The Windows installer is currently unsigned, so Windows SmartScreen may display a publisher warning.
+
+### Android Phone
+
+Download `reelhouse-phone.apk` on Android 7 or newer and open the file to install it. Use the phone package for touch navigation, search, season selection, saved titles, and continue watching. This first phone build uses a development certificate for direct installation. It stores its library separately from the TV app.
 
 ### Android TV
 
@@ -117,6 +123,11 @@ A full-screen, 10-foot interface with warm cinema styling, clear focus states, f
 
 ## What’s new in 1.2.1
 
+- **Android Phone** now has a dedicated touch interface and native Media3 playback.
+- **Android TV** retains the remote interface, with the same signing certificate as 1.2.0 for in-place updates.
+
+### Windows Desktop
+
 - **Faster playback startup.** Reelhouse checks streams as each provider responds, so a stalled provider can no longer consume the entire search timeout before playback checks begin.
 - **A cleaner watch page.** The wider player, title, and playback controls line up. The server selector shows the current stream and expands to reveal alternatives.
 - **English audio by default.** Reelhouse checks the available audio tracks and prefers the main English mix. English captions appear first when available. Unlabeled streams may still play in another language.
@@ -138,7 +149,7 @@ npm run dev
 Open the local URL printed by Next.js. No API key is needed for the default catalog. For optional local provider settings, see [.env.example](.env.example) and [providers.example.json](providers.example.json).
 
 - **Windows x64** — Run `npm run build:exe` to create the desktop app in `release/Reelhouse-win32-x64`. With Inno Setup 6 and PowerShell 7 installed, `npm run release` builds and verifies the installer.
-- **Android TV** — With the Android SDK and JDK 21 installed on Windows, run `npm run apk` to build a debug APK. Keep SDK paths and signing credentials local.
+- **Android** — Install JDK 21 and Android SDK 36 on Windows. Use `npm run apk` for TV or `node scripts/build-apk.mjs --phone` for phones. Add `--release` to the Node command for release builds. Set `REELHOUSE_ANDROID_VERSION_CODE` to a higher value for updates. Keep signing credentials and SDK paths local. Build one platform at a time because the export directory is shared.
 
 ## Privacy and local data
 
@@ -146,7 +157,7 @@ Saved titles, shelf states, playback progress, and preferences stay on your devi
 
 Reelhouse is not an offline application. Search, metadata, artwork, source discovery, health checks, subtitles, and playback contact third-party services, which can receive request details and your network address.
 
-Use **Settings → Privacy & data → Clear local data** to remove the app’s local library, progress, and preferences. Read the full **[Privacy Policy](PRIVACY.md)** for platform-specific details and limitations.
+On a phone, clear Reelhouse storage in Android app settings. On Windows and Android TV, use **Settings → Privacy & data → Clear local data** to remove the app’s local library, progress, and preferences. Read the full **[Privacy Policy](PRIVACY.md)** for platform-specific details and limitations.
 
 ## Availability and third-party content
 
@@ -164,6 +175,6 @@ Please do not attach credentials, provider configuration secrets, signed media U
 
 <div align="center">
   <strong>Reelhouse</strong><br />
-  Windows Desktop · Android TV<br /><br />
+  Windows Desktop · Android TV · Android Phone<br /><br />
   Official source, documentation, and downloads for Reelhouse.
 </div>

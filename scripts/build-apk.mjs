@@ -22,9 +22,12 @@ const STAGE = join(root, 'build-android');
 const EXPORT_DIR = join(root, 'out');
 const APK_DIR = join(root, 'release', 'android');
 const args = process.argv.slice(2);
+const phone = args.includes('--phone');
+process.env.REELHOUSE_PHONE = phone ? '1' : '0';
+const artifact = phone ? 'reelhouse-phone' : 'reelhouse-tv';
 const releaseMode = args.includes('--release');
-if (args.some((arg) => arg !== '--release') || args.filter((arg) => arg === '--release').length > 1) {
-  throw new Error('Usage: node scripts/build-apk.mjs [--release]');
+if (args.some((arg) => arg !== '--release' && arg !== '--phone') || args.filter((arg) => arg === '--release').length > 1) {
+  throw new Error('Usage: node scripts/build-apk.mjs [--release] [--phone]');
 }
 
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -242,14 +245,14 @@ export default function Boot() {
   );
 }
 `;
-writeFileSync(join(STAGE, 'app', 'page.tsx'), BOOT);
+const phoneBoot = "'use client';\nexport { default } from '@/components/phone/PhoneApp';\n";
+writeFileSync(join(STAGE, 'app', 'page.tsx'), phone ? phoneBoot : BOOT);
 
 // The APK is one page: every other route folder is either a table the shell
 // handles or a screen this boot renders directly, so only the entry stays.
 // The desktop app's routes live in the `(app)` group; the TV app's in `tv`.
-for (const folder of ['watch', 'title', 'browse', 'library', 'search', 'settings', 'tv']) {
+for (const folder of ['(app)', 'tv']) {
   rmSync(join(STAGE, 'app', folder), { recursive: true, force: true });
-  rmSync(join(STAGE, 'app', '(app)', folder), { recursive: true, force: true });
 }
 
 /* 2. Static export from the staged copy */
@@ -293,12 +296,12 @@ execFileSync(gradlew, gradleTasks, {
 mkdirSync(APK_DIR, { recursive: true });
 if (!releaseMode) {
   const apk = join(root, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
-  const debugApk = join(APK_DIR, 'reelhouse-tv-debug.apk');
+  const debugApk = join(APK_DIR, `${artifact}-debug.apk`);
   cpSync(apk, debugApk);
   console.log('DONE');
   console.log(`  APK: ${apk}`);
   console.log(`  Debug copy: ${debugApk}`);
-  console.log('  Install: adb install release/android/reelhouse-tv-debug.apk');
+  console.log(`  Install: adb install release/android/${artifact}-debug.apk`);
 } else {
   const outputs = join(root, 'android', 'app', 'build', 'outputs');
   const suffix = uploadSigned ? '' : '-unsigned';
@@ -307,12 +310,12 @@ if (!releaseMode) {
     : [join(outputs, 'apk', 'release', 'app-release-unsigned.apk'), join(outputs, 'apk', 'release', 'app-release.apk')];
   const apk = apkCandidates.find((candidate) => existsSync(candidate)) ?? apkCandidates[0];
   const aab = join(outputs, 'bundle', 'release', 'app-release.aab');
-  const releaseApk = join(APK_DIR, `reelhouse-tv-release${suffix}.apk`);
-  const releaseAab = join(APK_DIR, `reelhouse-tv-release${suffix}.aab`);
+  const releaseApk = join(APK_DIR, `${artifact}-release${suffix}.apk`);
+  const releaseAab = join(APK_DIR, `${artifact}-release${suffix}.aab`);
   const staleNames = uploadSigned
     ? ['reelhouse-tv-release-unsigned.apk', 'reelhouse-tv-release-unsigned.aab']
     : ['reelhouse-tv-release.apk', 'reelhouse-tv-release.aab'];
-  for (const name of staleNames) rmSync(join(APK_DIR, name), { force: true });
+  for (const name of staleNames) rmSync(join(APK_DIR, name.replace('reelhouse-tv', artifact)), { force: true });
   cpSync(apk, releaseApk);
   cpSync(aab, releaseAab);
   console.log('DONE');
